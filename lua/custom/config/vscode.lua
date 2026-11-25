@@ -9,7 +9,7 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   desc = 'Highlight when yanking (copying) text',
   group = vim.api.nvim_create_augroup('custom-vscode-highlight-yank', { clear = true }),
   callback = function()
-    vim.hl.on_yank()
+    vim.hl.hl_op()
   end,
 })
 
@@ -108,7 +108,9 @@ vim.api.nvim_create_autocmd({ 'BufLeave', 'BufWinLeave', 'VimLeavePre' }, {
   callback = function()
     if is_real_file_buffer() then
       remember_cursor_position()
-      pcall(vim.cmd, 'silent! wshada!')
+      pcall(function()
+        vim.cmd 'silent! wshada!'
+      end)
     end
   end,
 })
@@ -148,12 +150,13 @@ vim.keymap.set('x', 'J', ":move '>+1<CR>gv=gv", { desc = 'Move lines down', sile
 
 -- Move selected lines up in visual modes
 vim.keymap.set('x', 'K', ":move '<-2<CR>gv=gv", { desc = 'Move lines up', silent = true })
+vim.keymap.set('n', '<CR>', 'o<ESC>', { desc = 'Insert a blank line below', silent = true })
 
 local opts = { noremap = true, silent = true }
 
 local mappings = {
   -- editing
-  { 'n', '<leader>A',  'editor.action.selectAll' },
+  { 'n', '<leader>A', 'editor.action.selectAll' },
 
   -- File & Workspace Management
   { 'n', '<leader>rw', 'workbench.action.reloadWindow' },
@@ -186,8 +189,8 @@ local mappings = {
   { 'n', '<leader>dP', 'editor.action.moveLinesUpAction' },
 
   -- comment with gcc
-  { 'n', 'gcc',        'editor.action.commentLine' },
-  { 'x', 'gc',         'editor.action.commentLine' },
+  { 'n', 'gcc', 'editor.action.commentLine' },
+  { 'x', 'gc', 'editor.action.commentLine' },
 
   -- Code Actions
   { 'n', '<leader>cf', 'editor.action.formatDocument' },
@@ -196,13 +199,13 @@ local mappings = {
   { 'n', '<leader>ep', 'editor.action.marker.prev' },
 
   -- Navigation
-  { 'n', '<C-h>',      'workbench.action.navigateLeft' },
-  { 'n', '<C-l>',      'workbench.action.navigateRight' },
-  { 'n', '<C-k>',      'workbench.action.navigateUp' },
-  { 'n', '<C-j>',      'workbench.action.navigateDown' },
+  { 'n', '<C-h>', 'workbench.action.navigateLeft' },
+  { 'n', '<C-l>', 'workbench.action.navigateRight' },
+  { 'n', '<C-k>', 'workbench.action.navigateUp' },
+  { 'n', '<C-j>', 'workbench.action.navigateDown' },
 
   -- Views
-  { 'n', '<leader>e',  'workbench.view.explorer' },
+  { 'n', '<leader>e', 'workbench.view.explorer' },
   { 'n', '<leader>tt', 'workbench.action.terminal.toggleTerminal' },
   { 'n', '<leader>tc', 'workbench.panel.positronConsole.focus' },
 
