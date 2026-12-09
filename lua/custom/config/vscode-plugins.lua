@@ -28,7 +28,11 @@ local vscode_plugins = {
     config = function()
       require('mini.ai').setup { n_lines = 500 }
       require('mini.surround').setup()
-      require('mini.pairs').setup()
+      require('mini.pairs').setup {
+        mappings = {
+          ['"'] = { action = 'closeopen', pair = '""', neigh_pattern = '[^\\][%s%)%]%}]?' },
+        },
+      }
       -- require('mini.comment').setup()
     end,
   },
@@ -129,7 +133,7 @@ local vscode_plugins = {
   -- Flash (quick navigation)
   {
     'folke/flash.nvim',
-    enabled = true,
+    enabled = false,
     event = 'VeryLazy',
     --@type Flash.config
     opts = {
