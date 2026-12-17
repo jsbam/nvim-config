@@ -40,6 +40,7 @@ local vscode_plugins = {
   -- Vim visual multi (multiple cursors)
   {
     'mg979/vim-visual-multi',
+    enabled = false,
     branch = 'master',
     init = function()
       -- Must be set BEFORE plugin loads
@@ -60,9 +61,9 @@ local vscode_plugins = {
         ['Add Cursor Down'] = '<C-d>',
         ['Add Cursor Up'] = '<C-u>',
         ['Switch Mode'] = '<Tab>',
-        ['Remove Region'] = 'Q', -- remove current cursor position, move cursor backward.
-        ['Skip Region'] = 'q', -- skip current cursor position.
-        ['Mouse Cursor'] = '<C-LeftMouse>', -- add VM-cursor with mouse click
+        ['Remove Region'] = 'Q',             -- remove current cursor position, move cursor backward.
+        ['Skip Region'] = 'q',               -- skip current cursor position.
+        ['Mouse Cursor'] = '<C-LeftMouse>',  -- add VM-cursor with mouse click
         ['Mouse Column'] = '<C-RightMouse>', -- add VM-cursor to column with mouse click
         ['Move Right'] = '<S-Right>',
         ['Move Left'] = '<S-Left>',
@@ -133,7 +134,7 @@ local vscode_plugins = {
   -- Flash (quick navigation)
   {
     'folke/flash.nvim',
-    enabled = false,
+    enabled = true,
     event = 'VeryLazy',
     --@type Flash.config
     opts = {
@@ -226,14 +227,6 @@ local vscode_plugins = {
         desc = 'Toggle Flash search',
       },
     },
-  },
-  {
-    'nvim-mini/mini.jump2d',
-    version = '*',
-    config = function()
-      require('mini.jump2d').setup {}
-      vim.keymap.set({ 'n', 'x', 'o' }, 'z', '<Cmd>lua MiniJump2d.start()<CR>', { desc = 'Jump via mini.jump2d' })
-    end,
   },
   {
     'kevinhwang91/nvim-hlslens',
